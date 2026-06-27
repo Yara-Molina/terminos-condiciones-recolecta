@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad y Seguridad - RECOLECTA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e3c72;
+            --secondary: #2a5298;
+            --accent: #00d4ff;
+            --success: #00c853;
+            --warning: #ff6d00;
+            --light: #f0f4f8;
+            --dark: #0d1b2a;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(42, 82, 152, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(42, 82, 152, 0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #00d4ff 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 0;
+            font-weight: 700;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 0.9em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+            display: none;
+        }
+
+        .pages-container {
+            display: flex;
+            width: 1140px;
+            max-width: 1140px;
+            min-width: 1140px;
+            margin: 40px auto;
+            gap: 20px;
+            padding: 0;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .sidebar {
+            flex: 0 0 280px;
+            width: 280px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .sidebar-title {
+            padding: 0 20px 20px;
+            font-size: 1.2em;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .page-list {
+            list-style: none;
+        }
+
+        .page-list li {
+            margin: 0;
+        }
+
+        .page-btn {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            text-align: left;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #555;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            position: relative;
+        }
+
+        .page-btn:hover {
+            background: var(--light);
+            color: var(--secondary);
+            border-left-color: var(--secondary);
+            padding-left: 25px;
+        }
+
+        .page-btn.active {
+            background: linear-gradient(90deg, rgba(42, 82, 152, 0.1) 0%, transparent 100%);
+            color: var(--secondary);
+            font-weight: 600;
+            border-left-color: var(--accent);
+        }
+
+        .page-btn i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .content-area {
+            flex: 0 0 820px;
+            width: 820px;
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            min-height: 600px;
+            position: relative;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page h2 {
+            color: var(--primary);
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page h2 i {
+            color: var(--accent);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.3em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 i {
+            color: var(--accent);
+            font-size: 0.9em;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        li strong {
+            color: var(--primary);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(42, 82, 152, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+            border-left: 4px solid var(--secondary);
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .info-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .info-box:hover {
+            box-shadow: 0 5px 20px rgba(42, 82, 152, 0.15);
+            transform: translateX(5px);
+        }
+
+        .info-box strong {
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #fff3cd 0%, #ffe066 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #b8860b;
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 10px 30px rgba(42, 82, 152, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        .contact-box h3 {
+            color: white;
+            border: none;
+        }
+
+        .contact-box p {
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 20px;
+        }
+
+        .contact-box a {
+            display: inline-block;
+            background: white;
+            color: var(--secondary);
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .contact-box a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            padding-top: 25px;
+            border-top: 1px solid #e0e0e0;
+            gap: 20px;
+        }
+
+        .pagination button {
+            background: #1e3c72;
+            color: white;
+            border: 1px solid #1e3c72;
+            padding: 11px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.95em;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #2a5298;
+            box-shadow: 0 2px 8px rgba(30, 60, 114, 0.2);
+        }
+
+        .pagination button:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination button i {
+            font-size: 0.9em;
+        }
+
+        .page-counter {
+            background: #f5f5f5;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            color: #1e3c72;
+            font-size: 0.95em;
+            border: 1px solid #e0e0e0;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--light);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .pages-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                display: flex;
+                gap: 10px;
+                padding: 15px;
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+
+            .page-list {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .page-list li {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .page-btn {
+                padding: 12px 15px;
+                text-align: center;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .page-btn.active {
+                border-left: none;
+                border-bottom-color: var(--accent);
+            }
+
+            .content-area {
+                padding: 30px;
+            }
+
+            header h1 {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 50px 15px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .page h2 {
+                font-size: 1.6em;
+            }
+
+            .pagination {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .pagination button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill"></div>
+    </div>
+
+    <header>
+        <h1><i class="fas fa-shield-alt"></i> Política de Privacidad y Seguridad</h1>
+    </header>
+
+    <div class="pages-container">
+        <aside class="sidebar">
+            <div class="sidebar-title"><i class="fas fa-bars"></i> Secciones</div>
+            <ul class="page-list" id="pageList"></ul>
+        </aside>
+
+        <main class="content-area">
+            <div id="pagesContainer"></div>
+            <div class="pagination">
+                <button id="prevBtn" onclick="previousPage()"><i class="fas fa-arrow-left"></i> Anterior</button>
+                <span class="page-counter"><span id="currentPage">1</span> / <span id="totalPages">10</span></span>
+                <button id="nextBtn" onclick="nextPage()">Siguiente <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 RECOLECTA. Todos los derechos reservados. | Política de Privacidad y Seguridad</p>
+    </footer>
+
+    <script>
+        const pages = [
+            {
+                title: '1. Introducción',
+                icon: 'fa-handshake',
+                content: `
+                    <h2><i class="fas fa-handshake"></i> Introducción</h2>
+                    <p><strong>RECOLECTA</strong> es una aplicación móvil y web diseñada para informar a los ciudadanos sobre las rutas, horarios y ubicación en tiempo real de los camiones recolectores de residuos. Nos comprometemos a proteger la privacidad y seguridad de la información de nuestros usuarios con los más altos estándares internacionales.</p>
+                    
+                    <div class="info-box">
+                        <strong><i class="fas fa-star"></i> Nuestro compromiso:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">La privacidad y seguridad de tus datos es nuestra prioridad máxima. Utilizamos tecnología de punta para proteger tu información personal.</p>
+                    </div>
+
+                    <p style="margin-top: 30px;"><strong>¿Por qué esta política es importante?</strong></p>
+                    <p>Esta política transparente te explica exactamente cómo recopilamos, utilizamos y protegemos tu información cuando utilizas RECOLECTA.</p>
+                `
+            },
+            {
+                title: '2. Información que recopilamos',
+                icon: 'fa-database',
+                content: `
+                    <h2><i class="fas fa-database"></i> Información que recopilamos</h2>
+                    <p>La aplicación RECOLECTA puede recopilar los siguientes datos:</p>
+                    
+                    <ul>
+                        <li><strong><i class="fas fa-user"></i> Datos personales:</strong> Nombre del usuario, correo electrónico y número telefónico</li>
+                        <li><strong><i class="fas fa-map-marker-alt"></i> Información de dirección:</strong> Dirección registrada para la recolección</li>
+                        <li><strong><i class="fas fa-satellite"></i> Ubicación geográfica:</strong> Del dispositivo (previa autorización explícita del usuario)</li>
+                        <li><strong><i class="fas fa-microchip"></i> Información técnica:</strong> Necesaria para el funcionamiento óptimo de la aplicación</li>
+                        <li><strong><i class="fas fa-chart-bar"></i> Datos de uso:</strong> Información sobre cómo utilizas la aplicación</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-exclamation-circle"></i> Nota importante:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">No recopilamos información personal sin tu consentimiento previo. La autorización es voluntaria y puede ser revocada en cualquier momento.</p>
+                    </div>
+                `
+            },
+            {
+                title: '3. Uso de la información',
+                icon: 'fa-cogs',
+                content: `
+                    <h2><i class="fas fa-cogs"></i> Uso de la información</h2>
+                    <p>La información recopilada se utiliza únicamente para los siguientes propósitos:</p>
+                    
+                    <ul>
+                        <li><strong>Mostrar rutas y horarios</strong> de recolección personalizados según tu ubicación</li>
+                        <li><strong>Enviar notificaciones</strong> sobre la proximidad de los camiones recolectores</li>
+                        <li><strong>Mejorar la calidad</strong> y eficiencia del servicio</li>
+                        <li><strong>Resolver incidencias</strong> y consultas reportadas por los usuarios</li>
+                        <li><strong>Generar estadísticas</strong> agregadas de uso de la plataforma</li>
+                        <li><strong>Cumplir con obligaciones</strong> legales y regulatorias</li>
+                        <li><strong>Detectar y prevenir</strong> fraude o actividades ilícitas</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-check-circle"></i> Transparencia total:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">Nunca utilizaremos tu información de formas no especificadas en esta política. Tu confianza es fundamental para nosotros.</p>
+                    </div>
+                `
+            },
+            {
+                title: '4. Compartición de información',
+                icon: 'fa-share-alt',
+                content: `
+                    <h2><i class="fas fa-share-alt"></i> Compartición de información</h2>
+                    <p style="background: linear-gradient(120deg, #fff3cd 0%, #ffe066 100%); padding: 15px; border-radius: 8px; font-weight: 600; color: #b8860b; margin-bottom: 20px;">
+                        <i class="fas fa-shield-alt"></i> RECOLECTA no vende ni comercializa información personal de los usuarios.
+                    </p>
+
+                    <p><strong>La información solo será compartida en los siguientes casos:</strong></p>
+                    <ul>
+                        <li>Con proveedores tecnológicos necesarios para la operación de la plataforma</li>
+                        <li>Cuando sea requerido por ley o autoridades competentes</li>
+                        <li>Para proteger los derechos, privacidad y seguridad de nuestros usuarios</li>
+                    </ul>
+
+                    <h3><i class="fas fa-lock"></i> Proveedores Tecnológicos Autorizados</h3>
+                    <p>Compartimos datos únicamente con proveedores de confianza que implementan medidas de seguridad equivalentes:</p>
+                    <ul>
+                        <li>Servicios de almacenamiento en la nube (con cifrado de datos en reposo)</li>
+                        <li>Servicios de notificaciones push</li>
+                        <li>Servicios de mapas y geolocalización</li>
+                        <li>Proveedores de análisis y estadísticas</li>
+                        <li>Servicios de autenticación y seguridad</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-certificate"></i> Garantía:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">Todos nuestros proveedores deben cumplir con acuerdos de confidencialidad rigurosos y están sujetos a auditorías periódicas de seguridad.</p>
+                    </div>
+                `
+            },
+            {
+                title: '5. Seguridad de la información',
+                icon: 'fa-lock',
+                content: `
+                    <h2><i class="fas fa-lock"></i> Seguridad de la información</h2>
+                    <p>RECOLECTA implementa medidas técnicas y organizativas de nivel empresarial para proteger los datos personales contra acceso no autorizado, modificación indebida, divulgación accidental, pérdida o destrucción de información.</p>
+
+                    <h3><i class="fas fa-shield-alt"></i> Medidas de Seguridad Implementadas</h3>
+                    <ul>
+                        <li><strong>Cifrado en tránsito:</strong> Todas las comunicaciones utilizan HTTPS/TLS 1.2 o superior</li>
+                        <li><strong>Cifrado en reposo:</strong> Los datos sensibles se cifran en las bases de datos</li>
+                        <li><strong>Control de acceso:</strong> Basado en roles y principios de menor privilegio</li>
+                        <li><strong>Monitoreo:</strong> Registro y vigilancia continua de actividades relevantes</li>
+                        <li><strong>Actualizaciones:</strong> Actualización periódica y automática de componentes de software</li>
+                        <li><strong>Respaldos:</strong> Copias de seguridad periódicas e independientes</li>
+                        <li><strong>Autenticación multifactor:</strong> Disponible para cuentas administrativas</li>
+                        <li><strong>Seguridad en aplicaciones:</strong> Validación y sanitización de entrada de datos</li>
+                        <li><strong>Auditorías:</strong> Auditorías de seguridad periódicas por terceros independientes</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-award"></i> Certificaciones:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">RECOLECTA cumple con estándares internacionales de seguridad de información y protección de datos.</p>
+                    </div>
+                `
+            },
+            {
+                title: '6. Ubicación del dispositivo',
+                icon: 'fa-map-pin',
+                content: `
+                    <h2><i class="fas fa-map-pin"></i> Ubicación del dispositivo</h2>
+                    <p>La aplicación RECOLECTA puede solicitar acceso a la ubicación del usuario. Este acceso es <span class="highlight">completamente opcional</span> y mejora significativamente tu experiencia.</p>
+
+                    <h3><i class="fas fa-question-circle"></i> ¿Para qué utilizamos tu ubicación?</h3>
+                    <ul>
+                        <li>Identificar la proximidad del camión recolector más cercano a ti</li>
+                        <li>Mostrar información relevante según tu zona geográfica</li>
+                        <li>Mejorar la precisión de las notificaciones de recogida</li>
+                        <li>Calcular tiempos estimados de llegada</li>
+                    </ul>
+
+                    <h3><i class="fas fa-sliders-h"></i> Tu control sobre la ubicación</h3>
+                    <p>Puedes revocar el permiso de ubicación en cualquier momento desde:</p>
+                    <ul>
+                        <li><strong>En iOS:</strong> Configuración > Privacidad > Localización > RECOLECTA</li>
+                        <li><strong>En Android:</strong> Configuración > Aplicaciones > RECOLECTA > Permisos > Ubicación</li>
+                        <li><strong>En la aplicación:</strong> Menú > Configuración > Privacidad</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-eye"></i> Transparencia:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">La aplicación te indicará claramente cuando esté utilizando tu ubicación.</p>
+                    </div>
+                `
+            },
+            {
+                title: '7. Conservación de datos',
+                icon: 'fa-hourglass-end',
+                content: `
+                    <h2><i class="fas fa-hourglass-end"></i> Conservación de datos</h2>
+                    <p>Los datos personales se conservarán únicamente durante el tiempo necesario para:</p>
+                    <ul>
+                        <li>Prestar el servicio de RECOLECTA</li>
+                        <li>Cumplir con obligaciones legales aplicables</li>
+                        <li>Resolver disputas o reclamaciones</li>
+                    </ul>
+
+                    <h3><i class="fas fa-archive"></i> Política de Retención de Datos</h3>
+                    <ul>
+                        <li><strong>Datos de usuario activo:</strong> Mientras la cuenta esté activa</li>
+                        <li><strong>Después de eliminar la cuenta:</strong> Los datos se eliminan en un plazo de 30 días, excepto si se requiere su retención por ley</li>
+                        <li><strong>Registros de auditoría:</strong> Se conservan por 90 días</li>
+                        <li><strong>Datos agregados y anonimizados:</strong> Pueden conservarse indefinidamente para análisis</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-trash-alt"></i> Solicitud de eliminación:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">Puedes solicitar la eliminación de tus datos en cualquier momento contactando a nuestro equipo de privacidad.</p>
+                    </div>
+                `
+            },
+            {
+                title: '8. Derechos del usuario',
+                icon: 'fa-user-shield',
+                content: `
+                    <h2><i class="fas fa-user-shield"></i> Derechos del usuario</h2>
+                    <p>Como usuario de RECOLECTA, tienes los siguientes derechos sobre tus datos personales:</p>
+
+                    <h3><i class="fas fa-list"></i> Tus Derechos</h3>
+                    <ul>
+                        <li><strong>Derecho de acceso:</strong> Puedes solicitar una copia completa de tus datos personales</li>
+                        <li><strong>Derecho de rectificación:</strong> Puedes corregir información incorrecta o incompleta</li>
+                        <li><strong>Derecho de eliminación:</strong> Puedes solicitar la eliminación de tus datos personales</li>
+                        <li><strong>Derecho a la portabilidad:</strong> Puedes recibir tus datos en un formato estructurado y reutilizable</li>
+                        <li><strong>Derecho a revocar consentimiento:</strong> Puedes retirar tu consentimiento en cualquier momento</li>
+                        <li><strong>Derecho a la oposición:</strong> Puedes oponerte al procesamiento de tus datos en ciertos casos</li>
+                        <li><strong>Derecho a la limitación del procesamiento:</strong> Puedes solicitar la restricción del uso de tus datos</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-headset"></i> Cómo ejercer tus derechos:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">Puedes contactarnos directamente a través de los canales indicados en la sección de contacto. Responderemos en un plazo máximo de 30 días.</p>
+                    </div>
+                `
+            },
+            {
+                title: '9. Cambios a esta política',
+                icon: 'fa-sync-alt',
+                content: `
+                    <h2><i class="fas fa-sync-alt"></i> Cambios a esta política</h2>
+                    <p>RECOLECTA podrá actualizar esta política de privacidad y seguridad cuando sea necesario para reflejar cambios en nuestras prácticas, tecnología, requisitos legales o otros factores.</p>
+
+                    <h3><i class="fas fa-bell"></i> ¿Cómo nos comunicaremos los cambios?</h3>
+                    <ul>
+                        <li>Las modificaciones serán publicadas en nuestro sitio web y en la aplicación</li>
+                        <li>Si los cambios son significativos, te notificaremos por correo electrónico</li>
+                        <li>Tu uso continuado de RECOLECTA después de los cambios constituye tu aceptación de la política actualizada</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong><i class="fas fa-lightbulb"></i> Recomendación:</strong>
+                        <p style="margin-top: 10px; margin-bottom: 0;">Te sugerimos revisar esta política periódicamente para mantenerte informado sobre cómo protegemos tu privacidad.</p>
+                    </div>
+
+                    <p style="margin-top: 30px;"><strong>Última actualización:</strong> 24 de junio de 2026</p>
+                `
+            },
+            {
+                title: '10. Contacto',
+                icon: 'fa-envelope',
+                content: `
+                    <h2>Contacto</h2>
+                    <p style="text-align: center; margin-bottom: 30px;">¿Preguntas sobre privacidad y seguridad?</p>
+
+                    <div class="contact-box">
+                        <h3>Estamos aquí para ayudarte</h3>
+                        <p>Para consultas, solicitudes o sugerencias relacionadas con privacidad o seguridad de la información, contáctanos:</p>
+                        
+                        <p style="margin-top: 25px; font-size: 1.1em;">
+                            <strong>Correo electrónico:</strong><br>
+                            <a href="mailto:privacidad@recolecta.com">privacidad@recolecta.com</a>
+                        </p>
+                        
+                        <p style="margin-top: 20px;">
+                            <strong>Oficina de Privacidad:</strong><br>
+                            RECOLECTA - Departamento de Privacidad y Seguridad
+                        </p>
+                        
+                        <p style="margin-top: 20px; font-size: 0.95em; color: rgba(255, 255, 255, 0.9);">
+                            <strong>Tiempo de respuesta:</strong><br>
+                            Responderemos tus consultas en un plazo máximo de 5 días hábiles.
+                        </p>
+                    </div>
+
+                    <div style="margin-top: 40px; padding: 20px; background: var(--light); border-radius: 10px; text-align: center;">
+                        <p><strong>Gracias por confiar en RECOLECTA</strong></p>
+                        <p style="color: #666; margin-top: 10px;">Tu privacidad y seguridad son fundamentales para nosotros. Nos comprometemos a proteger tus datos con la máxima diligencia.</p>
+                    </div>
+                `
+            }
+        ];
+
+        let currentPageIndex = 0;
+
+        function renderPages() {
+            const pageList = document.getElementById('pageList');
+            const pagesContainer = document.getElementById('pagesContainer');
+            
+            pages.forEach((page, index) => {
+                const li = document.createElement('li');
+                const button = document.createElement('button');
+                button.className = 'page-btn' + (index === 0 ? ' active' : '');
+                button.innerHTML = `<i class="fas ${page.icon}"></i> ${page.title}`;
+                button.onclick = () => goToPage(index);
+                li.appendChild(button);
+                pageList.appendChild(li);
+
+                const pageDiv = document.createElement('div');
+                pageDiv.className = 'page' + (index === 0 ? ' active' : '');
+                pageDiv.innerHTML = page.content;
+                pagesContainer.appendChild(pageDiv);
+            });
+
+            document.getElementById('totalPages').textContent = pages.length;
+        }
+
+        function goToPage(index) {
+            if (index < 0 || index >= pages.length) return;
+
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.page')[index].classList.add('active');
+
+            document.querySelectorAll('.page-btn').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.page-btn')[index].classList.add('active');
+
+            document.getElementById('currentPage').textContent = index + 1;
+
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === pages.length - 1;
+
+            const progress = ((index + 1) / pages.length) * 100;
+            document.querySelector('.progress-fill').style.width = progress + '%';
+
+            document.querySelector('.content-area').scrollTop = 0;
+
+            currentPageIndex = index;
+        }
+
+        function nextPage() {
+            if (currentPageIndex < pages.length - 1) {
+                goToPage(currentPageIndex + 1);
+            }
+        }
+
+        function previousPage() {
+            if (currentPageIndex > 0) {
+                goToPage(currentPageIndex - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') previousPage();
+        });
+
+        renderPages();
+        goToPage(0);
+    </script>
+</body>
+</html>
